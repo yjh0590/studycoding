@@ -1,6 +1,4 @@
 // 용어 데이터(window.TERMS)로 파트 탭, 검색, 카드를 그린다.
-const PARTS = ["전체", "DB 기초", "Supabase", "Git"];
-
 function filterTerms(terms, part, query) {
   const q = query.trim().toLowerCase();
   return terms.filter(t =>
@@ -46,15 +44,21 @@ function start(terms) {
   const tabs = document.getElementById("tabs");
   const list = document.getElementById("list");
   const search = document.getElementById("search");
+  const parts = [...new Set(terms.map(t => t.part))]; // terms.js에 처음 나온 순서
   let part = "전체";
 
-  for (const p of PARTS) {
+  for (const p of ["전체", ...parts]) {
     const count = p === "전체" ? terms.length : terms.filter(t => t.part === p).length;
     const b = el("button", { type: "button", "data-part": p }, p, el("span", { class: "count" }, String(count)));
-    b.addEventListener("click", () => { part = p; render(); });
+    b.addEventListener("click", () => { part = p; render(); window.scrollTo(0, 0); });
     tabs.append(b);
   }
   search.addEventListener("input", render);
+  // 주소가 이미 같은 #id면 hashchange가 안 생기므로 직접 이동
+  list.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (a && a.hash === location.hash) { e.preventDefault(); jump(); }
+  });
 
   function card(t) {
     const cells = [
@@ -86,7 +90,7 @@ function start(terms) {
       list.append(el("p", { class: "empty" }, "찾는 용어가 없어요."));
       return;
     }
-    for (const p of PARTS.slice(1)) {
+    for (const p of parts) {
       const group = shown.filter(t => t.part === p);
       if (!group.length) continue;
       list.append(el("section", {}, el("h2", { class: "part-title" }, p), ...group.map(card)));

@@ -1,5 +1,6 @@
 // 용어 데이터. 새 용어는 아래 TERMS 배열에 한 덩어리를 붙이면 됩니다.
-// { id, part: "DB 기초"|"Supabase"|"Git", term, en, definition, analogy, diagram?, diagramLabel?, related? }
+// part는 아무 이름이나 쓸 수 있고, 새 이름을 쓰면 탭이 자동으로 생깁니다(처음 나온 순서대로).
+// { id, part, term, en, definition, analogy, diagram?, diagramLabel?, related? }
 // diagram은 SVG 문자열입니다. 아래 그림 도구(box, arrow, table, dot, ln, txt)로 그리면 짧게 쓸 수 있어요.
 
 (function () {

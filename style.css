@@ -16,7 +16,7 @@ body {
   color: var(--ink);
   font: 16px/1.7 "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
 }
-.top, main { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.top, .controls, main { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 .top { padding-top: 40px; }
 h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; }
 .intro { margin: 4px 0 20px; color: var(--muted); }
@@ -24,7 +24,7 @@ h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; }
 .controls {
   position: sticky; top: 0; z-index: 1;
   display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
-  padding: 12px 0; background: var(--bg);
+  padding: 12px 20px; background: var(--bg);
 }
 .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
 .tabs button {
@@ -73,4 +73,7 @@ button:focus-visible, #search:focus-visible, a:focus-visible { outline: 2px soli
 @media (max-width: 720px) {
   .cells, .cells.no-figure { grid-template-columns: 1fr; }
   #search { flex-basis: 100%; }
+  .controls { position: static; } /* 접히면 높아서 카드를 가림 */
+  .card { padding: 16px 12px; }
+  .cell-figure { padding: 12px 6px; }
 }
